@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WINDAI — The Future of Windsurf Training</title>
+<meta name="description" content="AI-powered real-time coaching, motion tracking, and safety intelligence to help you ride better, safer, and faster.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cyan: #00e5c8;
+    --cyan-dim: rgba(0,229,200,0.10);
+    --cyan-border: rgba(0,229,200,0.25);
+    --cyan-glow: rgba(0,229,200,0.04);
+    --orange: #ff6b35;
+    --bg-deep: #040810;
+    --bg-mid: #080e1a;
+    --bg-card: #0c1424;
+    --bg-card2: #101c30;
+    --bg-glass: rgba(8,14,26,0.75);
+    --text: #eaf0f9;
+    --text-muted: #7a8da8;
+    --text-dim: #3d4f66;
+    --border: rgba(255,255,255,0.06);
+    --border-light: rgba(255,255,255,0.10);
+    --font-head: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --radius: 12px;
+    --radius-lg: 16px;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-deep);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ═══════════ NAVIGATION ═══════════ */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: 60px; padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(4,8,16,0.88);
+    backdrop-filter: blur(24px) saturate(1.5);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-head);
+    font-size: 22px; font-weight: 700; letter-spacing: 0.08em;
+    color: var(--text); text-decoration: none;
+    font-style: italic;
+  }
+  .nav-logo span { color: var(--cyan); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--text-muted); font-size: 13px; font-weight: 500;
+    text-decoration: none; letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    background: transparent; color: var(--cyan);
+    padding: 8px 20px; border-radius: 6px;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.03em;
+    text-decoration: none; border: 1px solid var(--cyan-border);
+    transition: all 0.2s;
+  }
+  .nav-cta:hover { background: var(--cyan); color: #040810; }
+
+  /* ═══════════ HERO ═══════════ */
+  #hero {
+    min-height: 100vh; padding-top: 60px;
+    position: relative; overflow: hidden;
+    display: flex; align-items: center;
+  }
+  .hero-bg-image {
+    position: absolute; inset: 0;
+    background-image: url('hero-windsurfer.jpg');
+    background-size: cover; background-position: center 40%;
+    filter: brightness(0.55) contrast(1.1) saturate(1.2);
+  }
+  .hero-gradient {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgba(4,8,16,0.92) 0%, rgba(4,8,16,0.6) 50%, rgba(4,8,16,0.3) 100%),
+      linear-gradient(to top, rgba(4,8,16,0.95) 0%, transparent 30%);
+  }
+  .hero-water-line {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 200px;
+    background: linear-gradient(to top, var(--bg-deep) 0%, transparent 100%);
+  }
+  .hero-inner {
+    position: relative; z-index: 2;
+    max-width: 1280px; margin: 0 auto; padding: 80px 5%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .hero-content {}
+  .hero-eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.16em;
+    color: var(--cyan); text-transform: uppercase; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 24px; height: 1px; background: var(--cyan);
+  }
+  h1 {
+    font-family: var(--font-head);
+    font-size: clamp(40px, 5.5vw, 72px);
+    font-weight: 700; line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+  h1 .accent { color: var(--cyan); }
+  .hero-desc {
+    font-size: 15px; color: var(--text-muted);
+    max-width: 420px; line-height: 1.75;
+    margin-bottom: 36px;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    background: var(--cyan); color: #040810;
+    padding: 13px 28px; border-radius: 7px;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.03em;
+    text-decoration: none; border: none; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: transform 0.15s, opacity 0.15s;
+    text-transform: uppercase;
+  }
+  .btn-primary:hover { transform: translateY(-2px); opacity: 0.9; }
+  .btn-primary svg { width: 14px; height: 14px; }
+  .btn-ghost {
+    background: transparent; color: var(--text-muted);
+    padding: 13px 0; font-size: 13px; font-weight: 500;
+    text-decoration: none; border: none; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: color 0.2s; letter-spacing: 0.02em;
+  }
+  .btn-ghost:hover { color: var(--text); }
+  .btn-ghost .play-circle {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1.5px solid var(--border-light);
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color 0.2s;
+  }
+  .btn-ghost:hover .play-circle { border-color: var(--cyan-border); }
+  .btn-ghost .play-circle svg { width: 12px; height: 12px; fill: var(--text); margin-left: 2px; }
+
+  /* Hero Data Panel */
+  .hero-data-panel {
+    position: relative;
+    display: flex; flex-direction: column; gap: 0;
+    align-self: center; justify-self: end;
+  }
+  .data-card {
+    background: var(--bg-glass);
+    backdrop-filter: blur(20px) saturate(1.3);
+    border: 1px solid var(--border-light);
+    padding: 18px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    min-width: 240px;
+  }
+  .data-card:first-child { border-radius: var(--radius) var(--radius) 0 0; }
+  .data-card:last-child { border-radius: 0 0 var(--radius) var(--radius); }
+  .data-card + .data-card { border-top: none; }
+  .data-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
+    color: var(--text-dim); text-transform: uppercase;
+  }
+  .data-value {
+    font-family: var(--font-head); font-size: 28px; font-weight: 700;
+    color: var(--cyan); line-height: 1; letter-spacing: -0.02em;
+  }
+  .data-unit {
+    font-size: 11px; color: var(--text-muted); font-weight: 500;
+    margin-left: 4px; letter-spacing: 0.04em;
+  }
+  .data-icon {
+    width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
+    color: var(--text-dim);
+  }
+  .data-icon svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+
+  /* Hero bottom separator */
+  .hero-sep {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    width: 40px; height: 2px; background: var(--cyan); border-radius: 2px;
+    z-index: 3;
+  }
+
+  /* ═══════════ SECTION COMMONS ═══════════ */
+  section { padding: 100px 5%; position: relative; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+    color: var(--cyan); text-transform: uppercase; margin-bottom: 14px;
+    text-align: center;
+  }
+  h2 {
+    font-family: var(--font-head);
+    font-size: clamp(28px, 3.5vw, 44px); font-weight: 700;
+    line-height: 1.1; letter-spacing: -0.015em;
+    text-transform: uppercase; text-align: center;
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 15px; color: var(--text-muted); max-width: 520px;
+    line-height: 1.7; margin: 0 auto 56px; text-align: center;
+  }
+
+  /* ═══════════ FEATURES ROW ═══════════ */
+  #features { background: var(--bg-mid); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .features-row {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 0;
+  }
+  .feature-item {
+    text-align: center; padding: 40px 16px;
+    border-right: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+  .feature-item:last-child { border-right: none; }
+  .feature-item:hover { background: rgba(0,229,200,0.02); }
+  .feature-icon {
+    width: 52px; height: 52px; margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--cyan);
+  }
+  .feature-icon svg { width: 32px; height: 32px; stroke: currentColor; fill: none; stroke-width: 1.4; }
+  .feature-name {
+    font-family: var(--font-head); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 10px; color: var(--text);
+  }
+  .feature-desc {
+    font-size: 12px; color: var(--text-muted); line-height: 1.6;
+    max-width: 140px; margin: 0 auto;
+  }
+
+  /* ═══════════ HOW IT WORKS ═══════════ */
+  #how { background: var(--bg-deep); }
+  .steps-row {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  }
+  .step-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 32px 24px;
+    position: relative; transition: border-color 0.2s, transform 0.2s;
+  }
+  .step-card:hover { border-color: var(--border-light); transform: translateY(-4px); }
+  .step-number {
+    font-family: var(--font-head); font-size: 48px; font-weight: 700;
+    color: rgba(0,229,200,0.08); line-height: 1;
+    position: absolute; top: 16px; right: 18px;
+  }
+  .step-icon-wrap {
+    width: 40px; height: 40px; border-radius: 9px;
+    background: var(--cyan-dim); border: 1px solid var(--cyan-border);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+  .step-icon-wrap svg { width: 18px; height: 18px; stroke: var(--cyan); fill: none; stroke-width: 1.8; }
+  .step-title {
+    font-family: var(--font-head); font-size: 15px; font-weight: 600;
+    margin-bottom: 8px; letter-spacing: -0.01em;
+  }
+  .step-desc { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+
+  /* ═══════════ PAIN SECTION ═══════════ */
+  #pain { background: var(--bg-mid); }
+  .pain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .pain-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 32px 26px;
+    cursor: pointer; transition: border-color 0.25s, transform 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .pain-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  }
+  .pain-card.beginner::before { background: #5b9cf6; }
+  .pain-card.intermediate::before { background: var(--cyan); }
+  .pain-card.advanced::before { background: var(--orange); }
+  .pain-card:hover { border-color: var(--border-light); transform: translateY(-4px); }
+  .pain-card.active { border-color: var(--cyan-border); }
+  .level-tag {
+    display: inline-block; padding: 3px 10px; border-radius: 100px;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+  .beginner .level-tag { background: rgba(91,156,246,0.12); color: #5b9cf6; }
+  .intermediate .level-tag { background: var(--cyan-dim); color: var(--cyan); }
+  .advanced .level-tag { background: rgba(255,107,53,0.12); color: var(--orange); }
+  .pain-quote {
+    font-family: var(--font-head); font-size: 16px; font-weight: 600;
+    line-height: 1.45; margin-bottom: 12px;
+  }
+  .pain-desc { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+
+  /* ═══════════ VOTING ═══════════ */
+  #voting { background: var(--bg-deep); }
+  .vote-wrap { max-width: 640px; margin: 0 auto; }
+  .vote-question {
+    font-family: var(--font-head); font-size: 16px; font-weight: 600;
+    margin-bottom: 20px; text-align: center;
+  }
+  .vote-options { display: flex; flex-direction: column; gap: 8px; }
+  .vote-option {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 13px 16px;
+    cursor: pointer; position: relative; overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .vote-option:hover { border-color: var(--border-light); }
+  .vote-option.voted { border-color: var(--cyan-border); }
+  .vote-bar {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    background: var(--cyan-dim); transition: width 0.6s ease; z-index: 0;
+  }
+  .vote-label { position: relative; z-index: 1; font-size: 13px; flex: 1; }
+  .vote-pct {
+    position: relative; z-index: 1; font-size: 12px; font-weight: 600;
+    color: var(--cyan); min-width: 36px; text-align: right;
+    font-family: var(--font-head);
+  }
+  .vote-count {
+    margin-top: 16px; font-size: 12px; color: var(--text-dim);
+    text-align: center;
+  }
+
+  /* ═══════════ COMMUNITY ═══════════ */
+  #community { background: var(--bg-mid); }
+  .topics-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+    margin-bottom: 32px;
+  }
+  .topic-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 24px 22px;
+    cursor: pointer; transition: border-color 0.2s, transform 0.15s;
+  }
+  .topic-card:hover { border-color: var(--border-light); transform: translateY(-2px); }
+  .topic-num {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
+    color: var(--cyan); text-transform: uppercase; margin-bottom: 8px;
+  }
+  .topic-title {
+    font-family: var(--font-head); font-size: 14px; font-weight: 600;
+    line-height: 1.45; margin-bottom: 10px;
+  }
+  .topic-meta { font-size: 11px; color: var(--text-dim); }
+  .comment-form {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+  }
+  .comment-header {
+    padding: 14px 20px; border-bottom: 1px solid var(--border);
+    font-size: 13px; font-weight: 500; color: var(--text-muted);
+  }
+  .comment-body { padding: 18px 20px; }
+  .comment-input {
+    width: 100%; background: var(--bg-mid); border: 1px solid var(--border);
+    border-radius: 7px; color: var(--text); font-family: var(--font-body);
+    font-size: 13px; padding: 12px 14px; outline: none; resize: vertical;
+    transition: border-color 0.2s;
+  }
+  .comment-input:focus { border-color: var(--cyan-border); }
+  .comment-input::placeholder { color: var(--text-dim); }
+  .comment-footer { display: flex; gap: 10px; margin-top: 12px; align-items: center; }
+  .email-input {
+    flex: 1; background: var(--bg-mid); border: 1px solid var(--border);
+    border-radius: 7px; color: var(--text); font-family: var(--font-body);
+    font-size: 13px; padding: 10px 14px; outline: none;
+    transition: border-color 0.2s;
+  }
+  .email-input:focus { border-color: var(--cyan-border); }
+  .email-input::placeholder { color: var(--text-dim); }
+
+  /* ═══════════ SURVEY ═══════════ */
+  #survey { background: var(--bg-deep); }
+  .survey-container {
+    display: grid; grid-template-columns: repeat(3, 1fr) 300px; gap: 24px;
+    align-items: start;
+  }
+  .survey-col {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px 22px;
+  }
+  .survey-col-title {
+    font-family: var(--font-head); font-size: 12px; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 18px; color: var(--text);
+  }
+  .survey-opt-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px; border-radius: 7px;
+    cursor: pointer; font-size: 13px; margin-bottom: 6px;
+    border: 1px solid transparent;
+    transition: all 0.15s;
+  }
+  .survey-opt-item:hover { background: rgba(255,255,255,0.03); }
+  .survey-opt-item.selected { border-color: var(--cyan-border); background: var(--cyan-dim); }
+  .survey-radio-circle {
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 2px solid var(--text-dim); flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  .survey-opt-item.selected .survey-radio-circle { border-color: var(--cyan); background: var(--cyan); }
+  .survey-image-col {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .survey-image-col img {
+    width: 100%; height: 200px; object-fit: cover;
+  }
+  .survey-image-label {
+    padding: 16px; text-align: center;
+    font-family: var(--font-head); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted);
+  }
+
+  /* ═══════════ PRICING ═══════════ */
+  #pricing { background: var(--bg-mid); }
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    max-width: 900px; margin: 0 auto;
+  }
+  .price-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 32px 24px;
+    position: relative; transition: border-color 0.25s, transform 0.2s;
+  }
+  .price-card:hover { border-color: var(--border-light); transform: translateY(-4px); }
+  .price-card.featured {
+    border-color: var(--cyan-border);
+    background: linear-gradient(160deg, rgba(0,229,200,0.05) 0%, var(--bg-card) 50%);
+  }
+  .price-badge {
+    position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
+    background: var(--cyan); color: #040810;
+    font-size: 9px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 4px 14px; border-radius: 100px;
+  }
+  .plan-name {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
+    color: var(--text-muted); text-transform: uppercase; margin-bottom: 12px;
+  }
+  .plan-price {
+    font-family: var(--font-head); font-size: 40px; font-weight: 700;
+    letter-spacing: -0.03em; line-height: 1; margin-bottom: 4px;
+  }
+  .price-period { font-size: 12px; color: var(--text-dim); margin-bottom: 24px; }
+  .plan-features { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 24px; }
+  .plan-features li {
+    font-size: 13px; color: var(--text-muted);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .plan-features li::before {
+    content: ''; width: 4px; height: 4px; border-radius: 50%;
+    background: var(--cyan); flex-shrink: 0;
+  }
+  .price-cta {
+    width: 100%; padding: 12px; border-radius: 7px;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+    font-family: var(--font-body); transition: all 0.2s;
+    letter-spacing: 0.03em; text-transform: uppercase;
+  }
+  .price-card:not(.featured) .price-cta {
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .price-card:not(.featured) .price-cta:hover { border-color: var(--cyan-border); color: var(--cyan); }
+  .price-card.featured .price-cta {
+    background: var(--cyan); color: #040810; border: none;
+  }
+  .price-card.featured .price-cta:hover { opacity: 0.88; }
+  .pricing-note {
+    margin-top: 24px; font-size: 12px; color: var(--text-dim); text-align: center;
+  }
+
+  /* ═══════════ INTERVIEW ═══════════ */
+  #interview { background: var(--bg-deep); }
+  .interview-wrap {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+  }
+  .interview-perks { list-style: none; display: flex; flex-direction: column; gap: 18px; margin: 24px 0 20px; }
+  .interview-perks li { display: flex; align-items: flex-start; gap: 14px; font-size: 14px; }
+  .perk-icon {
+    width: 34px; height: 34px; border-radius: 8px;
+    background: var(--cyan-dim); border: 1px solid var(--cyan-border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .perk-icon svg { width: 16px; height: 16px; stroke: var(--cyan); fill: none; stroke-width: 1.8; }
+  .interview-cal {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+  }
+  .cal-header {
+    padding: 16px 18px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .cal-month { font-family: var(--font-head); font-size: 14px; font-weight: 600; }
+  .cal-nav { display: flex; gap: 4px; }
+  .cal-nav-btn {
+    background: var(--bg-mid); border: 1px solid var(--border);
+    color: var(--text-muted); width: 28px; height: 28px; border-radius: 6px;
+    cursor: pointer; font-size: 14px; transition: border-color 0.2s;
+  }
+  .cal-nav-btn:hover { border-color: var(--cyan-border); color: var(--cyan); }
+  .cal-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    gap: 2px; padding: 12px;
+  }
+  .cal-dow {
+    text-align: center; font-size: 10px; font-weight: 600;
+    color: var(--text-dim); padding: 6px 0; letter-spacing: 0.06em;
+  }
+  .cal-day {
+    text-align: center; padding: 7px 4px; border-radius: 6px;
+    font-size: 12px; color: var(--text-dim);
+  }
+  .cal-day.available { color: var(--text); cursor: pointer; transition: background 0.15s; }
+  .cal-day.available:hover { background: var(--cyan-dim); color: var(--cyan); }
+  .cal-day.selected { background: var(--cyan); color: #040810; font-weight: 600; }
+  .cal-day.empty { pointer-events: none; }
+  .cal-slots {
+    margin: 0 12px 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  }
+  .time-slot {
+    background: var(--bg-mid); border: 1px solid var(--border);
+    border-radius: 6px; padding: 8px; text-align: center;
+    font-size: 12px; cursor: pointer; transition: all 0.15s;
+    color: var(--text-muted); font-family: var(--font-head);
+  }
+  .time-slot:hover { border-color: var(--cyan-border); color: var(--cyan); }
+  .time-slot.selected { background: var(--cyan); color: #040810; border-color: var(--cyan); font-weight: 600; }
+  .book-confirm {
+    width: calc(100% - 24px); margin: 0 12px 12px; padding: 12px;
+    background: var(--cyan); color: #040810;
+    border: none; border-radius: 7px; cursor: pointer;
+    font-size: 13px; font-weight: 600; font-family: var(--font-body);
+    transition: opacity 0.2s; display: none; letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .book-confirm:hover { opacity: 0.88; }
+
+  /* ═══════════ ALPHA CTA ═══════════ */
+  #alpha {
+    background: var(--bg-mid); border-top: 1px solid var(--border);
+    padding: 60px 5%;
+  }
+  .alpha-row {
+    max-width: 800px; margin: 0 auto;
+    display: flex; align-items: center; gap: 24px;
+    flex-wrap: wrap;
+  }
+  .alpha-icon {
+    width: 52px; height: 52px; border-radius: 12px;
+    background: var(--cyan-dim); border: 1px solid var(--cyan-border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .alpha-icon svg { width: 24px; height: 24px; stroke: var(--cyan); fill: none; stroke-width: 1.6; }
+  .alpha-text { flex: 1; min-width: 200px; }
+  .alpha-title {
+    font-family: var(--font-head); font-size: 16px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 4px;
+  }
+  .alpha-sub { font-size: 13px; color: var(--text-muted); }
+  .alpha-form { display: flex; gap: 8px; flex-shrink: 0; }
+  .alpha-email-input {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 7px; color: var(--text); font-family: var(--font-body);
+    font-size: 13px; padding: 11px 14px; outline: none; width: 240px;
+    transition: border-color 0.2s;
+  }
+  .alpha-email-input:focus { border-color: var(--cyan-border); }
+  .alpha-email-input::placeholder { color: var(--text-dim); }
+  .alpha-btn {
+    background: var(--cyan); color: #040810;
+    padding: 11px 20px; border-radius: 7px; border: none;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+    font-family: var(--font-body); text-transform: uppercase;
+    letter-spacing: 0.04em; white-space: nowrap;
+    transition: opacity 0.2s;
+  }
+  .alpha-btn:hover { opacity: 0.88; }
+  .alpha-note {
+    width: 100%; text-align: center; margin-top: 12px;
+    font-size: 11px; color: var(--text-dim);
+  }
+
+  /* ═══════════ FOOTER ═══════════ */
+  footer {
+    padding: 28px 5%; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 14px;
+  }
+  .footer-logo {
+    font-family: var(--font-head); font-size: 18px; font-weight: 700;
+    color: var(--text); font-style: italic; letter-spacing: 0.06em;
+  }
+  .footer-logo span { color: var(--cyan); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 12px; color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--text-muted); }
+  .footer-social { display: flex; gap: 14px; }
+  .footer-social a {
+    width: 32px; height: 32px; border-radius: 7px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color 0.2s;
+  }
+  .footer-social a:hover { border-color: var(--cyan-border); }
+  .footer-social svg { width: 14px; height: 14px; fill: var(--text-muted); }
+  .footer-copy { width: 100%; text-align: center; margin-top: 12px; font-size: 11px; color: var(--text-dim); }
+
+  /* ═══════════ POPUP ═══════════ */
+  .popup-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(4,8,16,0.9); backdrop-filter: blur(10px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .popup-overlay.open { opacity: 1; pointer-events: all; }
+  .popup-box {
+    background: var(--bg-card); border: 1px solid var(--cyan-border);
+    border-radius: var(--radius-lg); padding: 40px; max-width: 420px; width: 90%;
+    text-align: center; transform: translateY(20px); transition: transform 0.3s;
+  }
+  .popup-overlay.open .popup-box { transform: translateY(0); }
+  .popup-icon { margin-bottom: 16px; }
+  .popup-icon svg { width: 44px; height: 44px; stroke: var(--cyan); fill: none; stroke-width: 1.4; }
+  .popup-title {
+    font-family: var(--font-head); font-size: 22px; font-weight: 700;
+    margin-bottom: 10px; letter-spacing: -0.01em; text-transform: uppercase;
+  }
+  .popup-text { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; line-height: 1.7; }
+  .popup-close {
+    background: var(--cyan); color: #040810;
+    padding: 12px 24px; border-radius: 7px;
+    font-size: 13px; font-weight: 600; border: none;
+    cursor: pointer; font-family: var(--font-body);
+    text-transform: uppercase; letter-spacing: 0.03em;
+    transition: opacity 0.2s;
+  }
+  .popup-close:hover { opacity: 0.88; }
+
+  /* ═══════════ TOAST ═══════════ */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px; z-index: 300;
+    background: var(--bg-card2); border: 1px solid var(--cyan-border);
+    color: var(--text); padding: 12px 18px; border-radius: 9px;
+    font-size: 13px; display: flex; align-items: center; gap: 10px;
+    transform: translateY(80px); opacity: 0; transition: all 0.3s;
+    max-width: 300px; box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast-icon { color: var(--cyan); }
+
+  /* ═══════════ REVEAL ═══════════ */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s, transform 0.6s; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ═══════════ RESPONSIVE ═══════════ */
+  @media (max-width: 960px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-data-panel { justify-self: start; }
+    .features-row { grid-template-columns: repeat(3, 1fr); }
+    .feature-item:nth-child(3) { border-right: none; }
+    .feature-item:nth-child(4) { border-right: 1px solid var(--border); }
+    .steps-row { grid-template-columns: repeat(2, 1fr); }
+    .pain-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; max-width: 360px; margin: 0 auto; }
+    .interview-wrap { grid-template-columns: 1fr; gap: 40px; }
+    .topics-grid { grid-template-columns: 1fr; }
+    .survey-container { grid-template-columns: 1fr; }
+    nav .nav-links { display: none; }
+    .alpha-row { flex-direction: column; text-align: center; }
+    .alpha-form { width: 100%; justify-content: center; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 70px 5%; }
+    .features-row { grid-template-columns: repeat(2, 1fr); }
+    .steps-row { grid-template-columns: 1fr; }
+    .alpha-email-input { width: 100%; }
+    .alpha-form { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVIGATION ═══ -->
+<nav>
+  <a class="nav-logo" href="#"><span>W</span>INDAI</a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#pain">Challenges</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#interview">Talk to Us</a></li>
+  </ul>
+  <a class="nav-cta" href="#alpha" onclick="trackEvent('nav_cta')">Join Waitlist</a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg-image"></div>
+  <div class="hero-gradient"></div>
+  <div class="hero-water-line"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow">The Future of Windsurf Training</div>
+      <h1>
+        <span class="accent">Windsurf</span><br>
+        Training<br>
+        Reimagined
+      </h1>
+      <p class="hero-desc">
+        AI-powered real-time coaching, motion tracking, and safety intelligence to help you ride better, safer, and faster.
+      </p>
+      <div class="hero-btns">
+        <a class="btn-primary" href="#alpha">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+          Build Your Smart Setup
+        </a>
+        <a class="btn-ghost" href="#" onclick="openVideoModal(); trackEvent('hero_video')">
+          <span class="play-circle"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></span>
+          Watch Video
+        </a>
+      </div>
+    </div>
+    <div class="hero-data-panel">
+      <div class="data-card">
+        <div>
+          <div class="data-label">Speed</div>
+          <div><span class="data-value">23.4</span><span class="data-unit">KM/H</span></div>
+        </div>
+        <div class="data-icon">
+          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+      </div>
+      <div class="data-card">
+        <div>
+          <div class="data-label">Wind</div>
+          <div><span class="data-value">18</span><span class="data-unit">KNOTS</span></div>
+        </div>
+        <div class="data-icon">
+          <svg viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+        </div>
+      </div>
+      <div class="data-card">
+        <div>
+          <div class="data-label">Angle</div>
+          <div><span class="data-value">122</span><span class="data-unit">°</span></div>
+        </div>
+        <div class="data-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+        </div>
+      </div>
+      <div class="data-card">
+        <div>
+          <div class="data-label">Heart Rate</div>
+          <div><span class="data-value">132</span><span class="data-unit">BPM</span></div>
+        </div>
+        <div class="data-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-sep"></div>
+</section>
+
+<!-- ═══ FEATURES ROW ═══ -->
+<section id="features">
+  <div class="section-inner">
+    <h2 class="reveal" style="margin-bottom:48px">See What Technology Can Do Today</h2>
+    <div class="features-row reveal">
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 1 5 5v3a5 5 0 0 1-10 0V7a5 5 0 0 1 5-5z"/><path d="M12 15v7"/><path d="M8 22h8"/><circle cx="12" cy="7" r="1"/></svg>
+        </div>
+        <div class="feature-name">Motion Tracking</div>
+        <div class="feature-desc">Real-time body posture and board dynamics analysis.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        </div>
+        <div class="feature-name">AI Voice Coach</div>
+        <div class="feature-desc">Instant audio feedback to correct your moves on the go.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+        </div>
+        <div class="feature-name">Wind Prediction</div>
+        <div class="feature-desc">Advanced wind data and gust alerts to plan your session.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <div class="feature-name">Safety Alerts</div>
+        <div class="feature-desc">Drift detection, fall alerts and SOS for maximum safety.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+        </div>
+        <div class="feature-name">Session Replay</div>
+        <div class="feature-desc">Review every run with data overlays and AI insights.</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <div class="feature-name">Performance Analytics</div>
+        <div class="feature-desc">Track progress and level up with smart analytics and reports.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section id="how">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">How It Works</div>
+    <h2 class="reveal">Four Steps to Better Riding</h2>
+    <p class="section-sub reveal">No change to your training routine. The AI handles everything in the background.</p>
+    <div class="steps-row reveal">
+      <div class="step-card">
+        <div class="step-number">01</div>
+        <div class="step-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div class="step-title">Ride Normally</div>
+        <div class="step-desc">Wear the sensor and hit the water as you always do. No behavior change required.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-number">02</div>
+        <div class="step-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div class="step-title">Live Capture</div>
+        <div class="step-desc">High-frequency sensors capture body posture, sail angle, turn timing, and center of gravity.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-number">03</div>
+        <div class="step-icon-wrap">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="step-title">AI Analysis</div>
+        <div class="step-desc">The model compares your motion against a reference library and generates a structured diagnosis.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-number">04</div>
+        <div class="step-icon-wrap">
+          <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        </div>
+        <div class="step-title">Targeted Feedback</div>
+        <div class="step-desc">Review your session report immediately. Know exactly what to focus on before your next ride.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PAIN SECTION ═══ -->
+<section id="pain">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">Your Challenge</div>
+    <h2 class="reveal">We Understand Your Frustration</h2>
+    <p class="section-sub reveal">Whether you're just starting out or chasing podiums, the absence of real-time feedback is the universal bottleneck.</p>
+    <div class="pain-grid reveal">
+      <div class="pain-card beginner" onclick="selectLevel(this,'beginner')">
+        <div class="level-tag">Beginner</div>
+        <div class="pain-quote">"I keep falling and I have no idea why."</div>
+        <div class="pain-desc">Technique won't stick without a coach watching every move. Trial and error drains time, energy, and confidence.</div>
+      </div>
+      <div class="pain-card intermediate" onclick="selectLevel(this,'intermediate')">
+        <div class="level-tag">Intermediate</div>
+        <div class="pain-quote">"I understand the theory — I just can't see my own mistakes."</div>
+        <div class="pain-desc">Video playback is slow, coaching is subjective, and the real technical bottleneck stays invisible.</div>
+      </div>
+      <div class="pain-card advanced" onclick="selectLevel(this,'advanced')">
+        <div class="level-tag">Advanced</div>
+        <div class="pain-quote">"I need precise data, not more training hours."</div>
+        <div class="pain-desc">Fine-tuning performance demands quantified metrics. Traditional coaching simply lacks the resolution.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VOTING ═══ -->
+<section id="voting">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">Feature Vote</div>
+    <h2 class="reveal">Which Feedback Matters Most?</h2>
+    <p class="section-sub reveal">Help us prioritize v1 features. Your vote directly shapes the product roadmap.</p>
+    <div class="vote-wrap reveal">
+      <div class="vote-question">If you could only have one — which would you choose?</div>
+      <div class="vote-options" id="voteOptions">
+        <div class="vote-option" onclick="castVote(0)">
+          <div class="vote-bar" style="width:0%"></div>
+          <div class="vote-label">Posture Correction — weight, body angle, stance alignment</div>
+          <div class="vote-pct">—</div>
+        </div>
+        <div class="vote-option" onclick="castVote(1)">
+          <div class="vote-bar" style="width:0%"></div>
+          <div class="vote-label">Turn Timing — entry point, speed matching, exit angle</div>
+          <div class="vote-pct">—</div>
+        </div>
+        <div class="vote-option" onclick="castVote(2)">
+          <div class="vote-bar" style="width:0%"></div>
+          <div class="vote-label">Sail Control — angle, wind exposure, power transfer</div>
+          <div class="vote-pct">—</div>
+        </div>
+        <div class="vote-option" onclick="castVote(3)">
+          <div class="vote-bar" style="width:0%"></div>
+          <div class="vote-label">Session Replay — AI-annotated video with overlaid data</div>
+          <div class="vote-pct">—</div>
+        </div>
+        <div class="vote-option" onclick="castVote(4)">
+          <div class="vote-bar" style="width:0%"></div>
+          <div class="vote-label">Progress Trends — long-term technique improvement charts</div>
+          <div class="vote-pct">—</div>
+        </div>
+      </div>
+      <div class="vote-count" id="voteCount">0 riders have voted</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COMMUNITY ═══ -->
+<section id="community">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">Community</div>
+    <h2 class="reveal">What Riders Are Talking About</h2>
+    <p class="section-sub reveal">Join the conversation. Your perspective shapes the product.</p>
+    <div class="topics-grid reveal">
+      <div class="topic-card" onclick="selectTopic(this,0)">
+        <div class="topic-num">Topic 01</div>
+        <div class="topic-title">What's the hardest technique to self-correct?</div>
+        <div class="topic-meta">14 replies · Pinned</div>
+      </div>
+      <div class="topic-card" onclick="selectTopic(this,1)">
+        <div class="topic-num">Topic 02</div>
+        <div class="topic-title">How do you currently review your mistakes on the water?</div>
+        <div class="topic-meta">9 replies · Pinned</div>
+      </div>
+      <div class="topic-card" onclick="selectTopic(this,2)">
+        <div class="topic-num">Topic 03</div>
+        <div class="topic-title">Can AI feedback outperform a human coach?</div>
+        <div class="topic-meta">21 replies · Trending</div>
+      </div>
+      <div class="topic-card" onclick="selectTopic(this,3)">
+        <div class="topic-num">Topic 04</div>
+        <div class="topic-title">What's your biggest challenge when training solo?</div>
+        <div class="topic-meta">7 replies · Pinned</div>
+      </div>
+    </div>
+    <div class="comment-form reveal">
+      <div class="comment-header" id="commentTopicTitle">Select a topic above to join the discussion</div>
+      <div class="comment-body">
+        <textarea class="comment-input" id="commentText" placeholder="Share your experience or perspective…" rows="3"></textarea>
+        <div class="comment-footer">
+          <input class="email-input" id="commentEmail" type="email" placeholder="Email (for reply notifications)">
+          <button class="btn-primary" onclick="submitComment()" style="padding:10px 20px;font-size:12px;">Post Reply</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SURVEY ═══ -->
+<section id="survey">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">Help Shape the Future</div>
+    <h2 class="reveal">Help Us Build the Perfect System</h2>
+    <p class="section-sub reveal">Your answers will help us build the perfect smart windsurfing system.</p>
+    <div class="survey-container reveal">
+      <div class="survey-col">
+        <div class="survey-col-title">What's Your Riding Level?</div>
+        <div class="survey-opt-item" onclick="selectSurvey(this,0,0)"><div class="survey-radio-circle"></div> Beginner</div>
+        <div class="survey-opt-item" onclick="selectSurvey(this,0,1)"><div class="survey-radio-circle"></div> Intermediate</div>
+        <div class="survey-opt-item" onclick="selectSurvey(this,0,2)"><div class="survey-radio-circle"></div> Advanced</div>
+        <div class="survey-opt-item" onclick="selectSurvey(this,0,3)"><div class="survey-radio-circle"></div> Professional</div>
+      </div>
+      <div class="survey-col">
+        <div class="survey-col-title">What Is Your Biggest Challenge?</div>
+        <div class="survey-opt-item" onclick="selectSurvey(this,1,0)"><div class="survey-radio-circle"></div> Balance & Control</div>
+        <div class="survey-opt-item" onclick="selectSurvey(this,1,1)"><div class="survey-radio-circle"></div> Sail Handling</div>
+        <div class="survey-opt-item" onclick="selectSurvey(this,1,2)"><div class="survey-radio-circle"></div> Reading Wind Conditions</div>
+        <div class="survey-opt-item" onclick="selectSurvey(this,1,3)"><div class="survey-radio-circle"></div> Fear of Drifting Offshore</div>
+        <div class="survey-opt-item" onclick="selectSurvey(this,1,4)"><div class="survey-radio-circle"></div> Slow Progress</div>
+      </div>
+      <div class="survey-col">
+        <div class="survey-col-title">How Much Would You Pay?</div>
+        <div class="survey-opt-item" onclick="selectSurvey(this,2,0)"><div class="survey-radio-circle"></div> Under $200</div>
+        <div class="survey-opt-item" onclick="selectSurvey(this,2,1)"><div class="survey-radio-circle"></div> $200 – $400</div>
+        <div class="survey-opt-item" onclick="selectSurvey(this,2,2)"><div class="survey-radio-circle"></div> $400 – $600</div>
+        <div class="survey-opt-item" onclick="selectSurvey(this,2,3)"><div class="survey-radio-circle"></div> $600+</div>
+      </div>
+      <div class="survey-image-col">
+        <img src="hero-wave.jpg" alt="Windsurfer in action">
+        <div class="survey-image-label">See WINDAI in Action</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRICING ═══ -->
+<section id="pricing">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">Early Access Pricing</div>
+    <h2 class="reveal">Founder Pricing — Lock It In Now</h2>
+    <p class="section-sub reveal">Join early, shape the product, and secure your founder rate permanently.</p>
+    <div class="pricing-grid reveal">
+      <div class="price-card">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price">$149</div>
+        <div class="price-period">Early access · One-time</div>
+        <ul class="plan-features">
+          <li>Core motion analysis</li>
+          <li>Session replay</li>
+          <li>4 analyses per month</li>
+          <li>App access</li>
+        </ul>
+        <button class="price-cta" onclick="clickPricing('starter')">Join Early Prototype</button>
+      </div>
+      <div class="price-card featured">
+        <div class="price-badge">Most Popular</div>
+        <div class="plan-name">Core</div>
+        <div class="plan-price">$249</div>
+        <div class="price-period">Early access · One-time</div>
+        <ul class="plan-features">
+          <li>Full technique diagnosis</li>
+          <li>AI real-time voice feedback</li>
+          <li>Unlimited analyses</li>
+          <li>Coach data sharing</li>
+          <li>Priority support</li>
+        </ul>
+        <button class="price-cta" onclick="clickPricing('core')">Join Early Prototype</button>
+      </div>
+      <div class="price-card">
+        <div class="plan-name">Pro</div>
+        <div class="plan-price">$399</div>
+        <div class="price-period">Early access · One-time</div>
+        <ul class="plan-features">
+          <li>Everything in Core</li>
+          <li>Competition-grade analytics</li>
+          <li>1-on-1 founder call</li>
+          <li>Co-creation rights</li>
+          <li>Lifetime discount</li>
+        </ul>
+        <button class="price-cta" onclick="clickPricing('pro')">Join Early Prototype</button>
+      </div>
+    </div>
+    <div class="pricing-note">* Product in active development. Clicking above adds you to the Alpha waitlist. Billing begins when the product ships.</div>
+  </div>
+</section>
+
+<!-- ═══ INTERVIEW ═══ -->
+<section id="interview">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">Founder Conversation</div>
+    <div class="interview-wrap">
+      <div class="reveal">
+        <h2 style="text-align:left">Help Us Build the First AI Windsurf Coach</h2>
+        <ul class="interview-perks">
+          <li>
+            <div class="perk-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div><strong>15 minutes</strong> — one-on-one with the founder</div>
+          </li>
+          <li>
+            <div class="perk-icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+            <div><strong>Priority access</strong> — first to test the prototype</div>
+          </li>
+          <li>
+            <div class="perk-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            <div><strong>Founder pricing</strong> — locked in permanently</div>
+          </li>
+        </ul>
+        <p style="font-size:13px;color:var(--text-muted);line-height:1.7;">No pitch. No sales pressure. Just an honest conversation — you share your pain points, we listen.</p>
+      </div>
+      <div class="interview-cal reveal">
+        <div class="cal-header">
+          <div class="cal-month">June 2025</div>
+          <div class="cal-nav">
+            <button class="cal-nav-btn">‹</button>
+            <button class="cal-nav-btn">›</button>
+          </div>
+        </div>
+        <div class="cal-grid">
+          <div class="cal-dow">Sun</div><div class="cal-dow">Mon</div><div class="cal-dow">Tue</div>
+          <div class="cal-dow">Wed</div><div class="cal-dow">Thu</div><div class="cal-dow">Fri</div><div class="cal-dow">Sat</div>
+          <div class="cal-day empty"></div><div class="cal-day empty"></div><div class="cal-day empty"></div><div class="cal-day empty"></div>
+          <div class="cal-day">1</div><div class="cal-day">2</div>
+          <div class="cal-day available" onclick="selectDay(this,'Jun 3')">3</div>
+          <div class="cal-day available" onclick="selectDay(this,'Jun 4')">4</div>
+          <div class="cal-day">5</div>
+          <div class="cal-day available" onclick="selectDay(this,'Jun 6')">6</div>
+          <div class="cal-day">7</div><div class="cal-day">8</div>
+          <div class="cal-day available" onclick="selectDay(this,'Jun 9')">9</div>
+          <div class="cal-day available" onclick="selectDay(this,'Jun 10')">10</div>
+          <div class="cal-day">11</div>
+          <div class="cal-day available" onclick="selectDay(this,'Jun 13')">13</div>
+          <div class="cal-day">14</div><div class="cal-day">15</div>
+          <div class="cal-day available" onclick="selectDay(this,'Jun 16')">16</div>
+          <div class="cal-day available" onclick="selectDay(this,'Jun 17')">17</div>
+          <div class="cal-day">18</div>
+          <div class="cal-day available" onclick="selectDay(this,'Jun 20')">20</div>
+          <div class="cal-day">21</div>
+        </div>
+        <div class="cal-slots" id="timeSlots" style="display:none">
+          <div class="time-slot" onclick="selectTime(this,'10:00')">10:00</div>
+          <div class="time-slot" onclick="selectTime(this,'14:00')">14:00</div>
+          <div class="time-slot" onclick="selectTime(this,'16:00')">16:00</div>
+          <div class="time-slot" onclick="selectTime(this,'19:00')">19:00</div>
+          <div class="time-slot" onclick="selectTime(this,'20:00')">20:00</div>
+          <div class="time-slot" onclick="selectTime(this,'21:00')">21:00</div>
+        </div>
+        <button class="book-confirm" id="bookBtn" onclick="bookInterview()">Confirm 15-min Call →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ALPHA CTA ═══ -->
+<section id="alpha">
+  <div class="alpha-row">
+    <div class="alpha-icon">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    </div>
+    <div class="alpha-text">
+      <div class="alpha-title">Be the First to Know</div>
+      <div class="alpha-sub">Join our waitlist and get early access, exclusive updates and special offers.</div>
+    </div>
+    <div class="alpha-form">
+      <input class="alpha-email-input" id="alphaEmail" type="email" placeholder="Enter your email address">
+      <button class="alpha-btn" onclick="joinAlpha()">Join Waitlist</button>
+    </div>
+    <div class="alpha-note">We respect your privacy. Unsubscribe anytime.</div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-logo"><span>W</span>INDAI</div>
+  <div class="footer-links">
+    <a href="#">About</a>
+    <a href="#">Technology</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="footer-social">
+    <a href="#"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+    <a href="#"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></a>
+    <a href="#"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+  </div>
+  <div class="footer-copy">© 2025 WINDAI. All rights reserved.</div>
+</footer>
+
+<!-- ═══ VIDEO MODAL ═══ -->
+<div class="popup-overlay" id="videoModal">
+  <div class="popup-box">
+    <div class="popup-icon">
+      <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+    </div>
+    <div class="popup-title">Concept Video</div>
+    <div class="popup-text">
+      Full video assets are in production.<br>
+      This will showcase a 30-second AI windsurf coach concept demo.<br><br>
+      <strong style="color:var(--cyan)">Thank you for your interest.</strong><br>
+      Join the waitlist to be first to see the full demo.
+    </div>
+    <button class="popup-close" onclick="closeModal('videoModal')">Got It — Join Waitlist</button>
+  </div>
+</div>
+
+<!-- ═══ PRICING MODAL ═══ -->
+<div class="popup-overlay" id="pricingModal">
+  <div class="popup-box">
+    <div class="popup-icon">
+      <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+    </div>
+    <div class="popup-title">Prototype in Development</div>
+    <div class="popup-text">
+      The product is still being built.<br>
+      Join the <strong style="color:var(--cyan)">Alpha Circle</strong> to help shape Version 1 and lock in your founder pricing.
+    </div>
+    <button class="popup-close" onclick="closeModal('pricingModal'); document.getElementById('alpha').scrollIntoView({behavior:'smooth'})">Join the Waitlist</button>
+  </div>
+</div>
+
+<!-- ═══ TOAST ═══ -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✓</span>
+  <span id="toastMsg">Done</span>
+</div>
+
+<script>
+// Analytics stub
+function trackEvent(name, value) { console.log('[TRACK]', name, value || ''); }
+
+// Scroll Reveal
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Toast
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// Modals
+function openVideoModal() { document.getElementById('videoModal').classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.popup-overlay').forEach(o => {
+  o.addEventListener('click', e => { if (e.target === o) o.classList.remove('open'); });
+});
+
+// Pain Level
+function selectLevel(el, level) {
+  document.querySelectorAll('.pain-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// Voting
+let votes = [12, 8, 15, 6, 4];
+let userVoted = false;
+function castVote(idx) {
+  if (userVoted) return;
+  votes[idx]++;
+  userVoted = true;
+  const total = votes.reduce((a, b) => a + b, 0);
+  document.querySelectorAll('.vote-option').forEach((opt, i) => {
+    const pct = Math.round(votes[i] / total * 100);
+    opt.querySelector('.vote-bar').style.width = pct + '%';
+    opt.querySelector('.vote-pct').textContent = pct + '%';
+    if (i === idx) opt.classList.add('voted');
+  });
+  document.getElementById('voteCount').textContent = total + ' riders have voted';
+  showToast('Vote recorded — thank you!');
+}
+
+// Community
+let activeTopic = -1;
+const topicTitles = [
+  "What's the hardest technique to self-correct?",
+  "How do you currently review your mistakes on the water?",
+  "Can AI feedback outperform a human coach?",
+  "What's your biggest challenge when training solo?"
+];
+function selectTopic(el, idx) {
+  document.querySelectorAll('.topic-card').forEach(c => c.style.borderColor = '');
+  el.style.borderColor = 'var(--cyan)';
+  activeTopic = idx;
+  document.getElementById('commentTopicTitle').textContent = topicTitles[idx];
+}
+function submitComment() {
+  const text = document.getElementById('commentText').value.trim();
+  if (!text) { showToast('Please enter a comment first.'); return; }
+  if (activeTopic < 0) { showToast('Please select a topic first.'); return; }
+  showToast('Reply posted — thanks for joining!');
+  document.getElementById('commentText').value = '';
+}
+
+// Survey (multi-column)
+const surveyAnswers = {};
+function selectSurvey(el, col, val) {
+  el.closest('.survey-col').querySelectorAll('.survey-opt-item').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  surveyAnswers['col' + col] = val;
+  trackEvent('survey_select', col + ':' + val);
+}
+
+// Pricing
+function clickPricing(plan) {
+  trackEvent('pricing_click', plan);
+  document.getElementById('pricingModal').classList.add('open');
+}
+
+// Calendar
+let selectedDay = '', selectedTime = '';
+function selectDay(el, day) {
+  document.querySelectorAll('.cal-day').forEach(d => d.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedDay = day;
+  document.getElementById('timeSlots').style.display = 'grid';
+  selectedTime = '';
+  document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+  document.getElementById('bookBtn').style.display = 'none';
+}
+function selectTime(el, time) {
+  document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedTime = time;
+  document.getElementById('bookBtn').style.display = 'block';
+}
+function bookInterview() {
+  showToast(`Call booked for ${selectedDay} at ${selectedTime}`);
+  const btn = document.getElementById('bookBtn');
+  btn.textContent = '✓ Booking confirmed!';
+  btn.style.background = 'var(--bg-card2)';
+  btn.style.color = 'var(--cyan)';
+  btn.disabled = true;
+}
+
+// Alpha Email
+function joinAlpha() {
+  const email = document.getElementById('alphaEmail').value.trim();
+  if (!email || !email.includes('@')) { showToast('Please enter a valid email.'); return; }
+  trackEvent('alpha_signup', email);
+  showToast("You're on the list! We'll be in touch soon.");
+  document.getElementById('alphaEmail').value = '';
+}
+</script>
+</body>
+</html>
